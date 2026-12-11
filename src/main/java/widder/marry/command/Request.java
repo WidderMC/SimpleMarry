@@ -31,7 +31,7 @@ public class Request {
     //Test if the Player runs the Command / if the Target isn't himself / if the player is in a Marriage
     private static boolean PlayerCheck(CommandSourceStack source, ServerPlayer target) {
         if (source.getPlayer() == null) {
-            source.sendFailure(Component.literal("The Command must be rund by a Player"));
+            source.sendFailure(Component.literal("The command must be run by a player"));
             return false;
         } else if (Objects.equals(source.getPlayer(),target)) {
             source.sendFailure(Component.literal("Sadly, you can't send a request to yourself"));
@@ -50,7 +50,7 @@ public class Request {
     private static void SendMSG(ServerPlayer requester, ServerPlayer target) {
         MutableComponent tragetMSG = Component.literal("")
                 .append(Component.literal(requester.getGameProfile().name()).withColor(0x00FFFF))
-                .append(Component.literal(" send you a\nMarry-Request: ")).withColor(0xFFFFFF)
+                .append(Component.literal(" sent you a\nMarry-Request: ")).withColor(0xFFFFFF)
                 .append(Component.literal("[Accept] ").withStyle(Style.EMPTY.withClickEvent(new
                         ClickEvent.RunCommand("/Marry accept "+requester.getName().getString())).withColor(0x00AA00)))
                 .append(Component.literal("[Deny]").withStyle(Style.EMPTY.withClickEvent(new

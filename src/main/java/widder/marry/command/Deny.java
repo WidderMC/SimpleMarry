@@ -10,7 +10,7 @@ public class Deny {
     public static int deny(CommandContext<CommandSourceStack> context) {
         //Check if the command is run by a player
         if (context.getSource().getPlayer() == null) {
-            context.getSource().sendFailure(Component.literal("The Command must be rund by a Player"));
+            context.getSource().sendFailure(Component.literal("The command must be run by a player"));
             //Check if the Player has any Requests
         }else if (!RequestMap.containsKey(context.getSource().getPlayer().getUUID()) && !RequestMap.values().removeIf(UUID ->
                 UUID.equals(context.getSource().getPlayer().getUUID()))) {

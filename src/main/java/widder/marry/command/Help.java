@@ -21,7 +21,7 @@ public class Help {
                 .append(Component.literal("  -> Deny a Marry request\n").withColor(0xFFFFFF))
                 .append(Component.literal("/Marry color <Hex-Code>\n").withColor(0x00FFFF))
                 .append(Component.literal("  -> Change the Name color\n").withColor(0xFFFFFF))
-                .append(Component.literal("/Marry leave <Hex-Code>\n").withColor(0x00FFFF))
+                .append(Component.literal("/Marry leave\n").withColor(0x00FFFF))
                 .append(Component.literal("  -> Leave your Marriage\n").withColor(0xFFFFFF))
                 .append(Component.literal("---------------------------------\n").withColor(0xFF00FF))
                 .append(Component.literal("Note: Nametag colors are only visible\n").withColor(0x888888))
