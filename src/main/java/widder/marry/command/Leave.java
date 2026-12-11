@@ -9,7 +9,7 @@ public class Leave {
     public static int leave(CommandContext<CommandSourceStack> context) {
         //Check if the command is run by a player
         if (context.getSource().getPlayer() == null) {
-            context.getSource().sendFailure(Component.literal("The Command must be rund by a Player"));
+            context.getSource().sendFailure(Component.literal("The command must be run by a player"));
             return 0;
             //Check if player is in a marriage
         }else if (!(JsonDataManager.isMarried(context.getSource().getPlayer().getName().getString()))) {
