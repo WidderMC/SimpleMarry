@@ -24,7 +24,7 @@ public class Accept {
         ServerPlayer target = source.getPlayer();
         //Check if the command is run by a player
         if (source.getPlayer() == null) {
-            source.sendFailure(Component.literal("The Command must be rund by a Player"));
+            source.sendFailure(Component.literal("The command must be run by a player"));
             return 0;
             //Check if Player is in a Marriage
         } else if (JsonDataManager.isMarried(source.getPlayer().getName().getString())) {

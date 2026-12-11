@@ -1,9 +1,9 @@
 package widder.marry.command;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
 
 public class CommandRegistration {
 
@@ -13,9 +13,9 @@ public class CommandRegistration {
                 dispatcher.register(Commands.literal("Marry")
                         .then(Commands.literal("list").executes(ListCommand::list))
                         .then(Commands.literal("color").
-                                then(Commands.argument("hexcode", StringArgumentType.word())
+                                then(Commands.argument("hexcode", StringArgument.word())
                                         .executes(context ->
-                                                Color.color(context.getSource(), StringArgumentType.getString(context,"hexcode")))))
+                                                Color.color(context.getSource(), StringArgument.getString(context,"hexcode")))))
                         .then(Commands.literal("request").
                                 then(Commands.argument("player", EntityArgument.player())
                                         .executes(context ->
