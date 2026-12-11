@@ -15,15 +15,11 @@ public class Color {
     public static int color(CommandSourceStack source, String color) {
         //Check if the command is run by a player
         if (source.getPlayer() == null) {
-            source.sendFailure(Component.literal("The Command must be rund by a Player"));
+            source.sendFailure(Component.literal("The command must be run by a player"));
             return 0;
             //Check if player is in a marriage
         }else if (!(JsonDataManager.isMarried(source.getPlayer().getName().getString()))) {
             source.sendFailure(Component.literal("You can’t change the color if you aren’t in a marriage"));
-            return 0;
-            //Check if it starts with #
-        } else if (color.startsWith("#")) {
-            source.sendFailure(Component.literal("The color should begin with #"));
             return 0;
             //check if it hast a length of 6
         } else if (!(color.length() == 6)) {
@@ -33,14 +29,14 @@ public class Color {
 
         //Check if it's a valid hex code and change it
         if (isValidHex(color)) {
-            source.sendSuccess(() -> Component.literal("Color updatet to #"+color), false);
+            source.sendSuccess(() -> Component.literal("Color updated to #"+color), false);
             MarriageData m = JsonDataManager.getMarriage(source.getPlayer().getName().getString());
             m.color = "#"+ color;
             JsonDataManager.save();
             JsonDataManager.updatePlayerTab(source.getServer());
             return 1;
         }else {
-            source.sendFailure(Component.literal(color + " isn´t a Hex code"));
+            source.sendFailure(Component.literal(color + " isn’t a valid hex code"));
             return 0;
         }
     }
